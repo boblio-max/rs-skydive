@@ -1,0 +1,7 @@
+[package]
+name = "xa11y_lib"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+xa11y = "0.17.1"

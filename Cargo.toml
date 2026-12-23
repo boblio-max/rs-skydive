@@ -1,0 +1,3 @@
+[workspace]
+members = ["xa11y", "maincontrol", "gui"]
+resolver = "3"
