@@ -1,0 +1,61 @@
+py {
+    from python_provider import ask_ai
+}
+
+let prompt = input "> "
+
+let history: list add prompt // ADD TO SYNTAX
+let methods: list = [
+
+]
+
+rust {
+    use std::time::Duration;
+
+    pub use xa11y::*;
+
+    /// Thin wrapper around xa11y that exposes app automation as methods.
+    pub struct Xa11y {
+    app: App,
+    }
+
+    impl Xa11y {
+        /// Attach to the first application whose name matches `name`.
+        pub fn new(name: &str, timeout_secs: u64) -> Result<Self> {
+            let app = App::by_name(name, Duration::from_secs(timeout_secs))?;
+            Ok(Self { app })
+        }
+
+        /// Return every control as (name, role, bounds).
+        pub fn controls(&self) -> Result<Vec<(Option<String>, Role, Option<Rect>)>> {
+            let mut data = Vec::new();
+
+            for element in self.app.locator("*").elements()? {
+                data.push((
+                    element.name.clone(),
+                    element.role.clone(),
+                    element.bounds,
+                ));
+            }
+
+            Ok(data)
+        }
+
+        /// Press every control whose accessible name matches `name`.
+        pub fn press(&self, name: &str) -> Result<()> {
+            for element in self.app.locator("*").elements()? {
+                if element.name.as_deref() == Some(name) {
+                    element.press()?;
+                }
+            }
+
+            Ok(())
+        }
+
+        /// Access the underlying xa11y app for anything not wrapped here.
+        pub fn app(&self) -> &App {
+            &self.app
+        }
+    }
+}
+
