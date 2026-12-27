@@ -1,19 +1,13 @@
-use enigo::{
-    Button, Coordinate,
-    Direction::{Click, Press, Release},
-    Enigo, Key, Keyboard, Mouse, Settings,
-};
+use std::io::{self, Write};
 
-pub fn demo() {
-    let mut enigo = Enigo::new(&Settings::default()).unwrap();
-    // Move mouse to absolute coordinates (500, 200) and left-click
-    enigo.move_mouse(500, 200, Coordinate::Abs).unwrap();
-    enigo.button(Button::Left, Click).unwrap();
+/// Require explicit approval before executing an AI-proposed desktop action.
+pub fn confirm_action(description: &str) -> io::Result<bool> {
+    print!("{description}\nExecute this action? [y/N] ");
+    io::stdout().flush()?;
 
-    // Move mouse relative to current position
-    enigo.move_mouse(100, -50, Coordinate::Rel).unwrap();
+    let mut answer = String::new();
+    io::stdin().read_line(&mut answer)?;
+    let answer = answer.trim();
 
-    // Type a string
-    enigo.text("Hello from Rust!").unwrap();
-
+    Ok(answer.eq_ignore_ascii_case("y") || answer.eq_ignore_ascii_case("yes"))
 }
