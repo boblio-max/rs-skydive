@@ -619,9 +619,6 @@ dependencies = [
 [[package]]
 name = "gui_lib"
 version = "0.1.0"
-dependencies = [
- "enigo 0.6.1",
-]
 
 [[package]]
 name = "hashbrown"
@@ -706,8 +703,8 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 name = "maincontrol"
 version = "0.1.0"
 dependencies = [
- "enigo 0.2.1",
  "gui_lib",
+ "serde_json",
  "xa11y_lib",
 ]
 
